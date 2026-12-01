@@ -1,5 +1,10 @@
-# Scanne templates/tumbler, templates/tasse et templates/etui, et regenere
+﻿# Scanne chaque sous-dossier de templates/ (chaque dossier = une categorie,
+# ex: templates/tumbler, templates/poignee, templates/porte-cle) et regenere
 # js/products-data.js a partir des photos trouvees.
+#
+# Le nom de l'onglet affiche sur le site = le nom du dossier de categorie
+# (tirets/soulignes -> espaces, premiere lettre en majuscule). Pour un nom
+# precis (accents, etc.), mets ce nom dans templates/<categorie>/nom.txt.
 #
 # Structure attendue par produit :
 #   templates/<categorie>/<NomDuModele_Prix>/photos/0001.jpg, 0002.jpg, ...
@@ -11,12 +16,25 @@
 # Convention de nommage du DOSSIER produit :
 #   NomDuModele_Prix   ex: Vagues-Bleues_24.99
 #   NomDuModele        (sans prix -> affichera "Prix sur demande")
+#
+# Fiche du produit (optionnelle) : templates/<categorie>/<NomDuModele_Prix>/info.txt
+#   Createur: Nom de la personne qui a fait le design
+#   Description: Texte libre, peut continuer
+#   sur plusieurs lignes jusqu'a la fin du fichier.
+#
+# Un dossier produit sans photos ni wrap s'affiche quand meme, avec une image
+# "Photos a venir" (assets/placeholder.svg) : pratique pour annoncer un produit
+# et son prix avant d'avoir les photos.
 
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
-$categories = @("tumbler", "tasse", "etui")
 $wrapExtensions = @(".jpg", ".jpeg", ".png", ".webp")
+$videoExtensions = @(".mp4", ".webm", ".mov")
+
+# Tri "naturel" : les nombres sont compares comme des nombres, donc 2.jpg
+# passe avant 10.jpg (un tri alphabetique mettrait 10 avant 2).
+$naturalSort = { [regex]::Replace($_.Name, "\d+", { param($m) $m.Value.PadLeft(10, "0") }) }
 
 function Get-NameAndPrice($folderName) {
     $lastUnderscore = $folderName.LastIndexOf("_")
@@ -34,17 +52,54 @@ function Get-NameAndPrice($folderName) {
 }
 
 function Js-String($s) {
-    return $s -replace '\\', '\\\\' -replace '"', '\"'
+    return $s -replace '\\', '\\\\' -replace '"', '\"' -replace "`r", '' -replace "`n", '\n'
+}
+
+# Lit info.txt : "Createur:" (ou Créateur / Creator) sur une ligne, puis
+# "Description:" dont le texte continue jusqu'a la fin du fichier.
+function Get-ProductInfo($productDir) {
+    $result = @{ creator = ""; description = "" }
+    $file = Join-Path $productDir "info.txt"
+    if (-not (Test-Path $file)) { return $result }
+    $inDescription = $false
+    $descLines = New-Object System.Collections.Generic.List[string]
+    foreach ($line in (Get-Content -Path $file -Encoding UTF8)) {
+        if ($inDescription) { $descLines.Add($line); continue }
+        if ($line -match '^\s*(Cr.ateur|Creator)\s*:\s*(.*)$') {
+            $result.creator = $Matches[2].Trim()
+        } elseif ($line -match '^\s*Description\s*:\s*(.*)$') {
+            $inDescription = $true
+            $descLines.Add($Matches[1])
+        }
+    }
+    $result.description = ([string]::Join("`n", $descLines)).Trim()
+    return $result
 }
 
 $entries = New-Object System.Collections.Generic.List[string]
+$categoryEntries = New-Object System.Collections.Generic.List[string]
 $totalFound = 0
 
-foreach ($cat in $categories) {
-    $catDir = Join-Path $root "templates\$cat"
-    if (-not (Test-Path $catDir)) { continue }
+$templatesDir = Join-Path $root "templates"
+$categoryDirs = @()
+if (Test-Path $templatesDir) { $categoryDirs = Get-ChildItem -Path $templatesDir -Directory | Sort-Object Name }
 
-    $productDirs = Get-ChildItem -Path $catDir -Directory | Sort-Object Name
+foreach ($catDirItem in $categoryDirs) {
+    $cat = $catDirItem.Name
+    $catDir = $catDirItem.FullName
+    $catId = ($cat -replace '[^a-zA-Z0-9]+','-').ToLower().Trim('-')
+    if (-not $catId) { $catId = "categorie" }
+
+    $labelFile = Join-Path $catDir "nom.txt"
+    if (Test-Path $labelFile) {
+        $catLabel = (Get-Content -Path $labelFile -Encoding UTF8 -TotalCount 1).Trim()
+    } else {
+        $catLabel = ($cat -replace "[-_]", " ").Trim()
+        if ($catLabel.Length -gt 0) { $catLabel = $catLabel.Substring(0,1).ToUpper() + $catLabel.Substring(1) }
+    }
+    $categoryEntries.Add("  { id: `"$catId`", label: `"$(Js-String $catLabel)`" }")
+
+    $productDirs = Get-ChildItem -Path $catDir -Directory | Sort-Object $naturalSort
     $countThisCategory = 0
 
     $i = 0
@@ -56,8 +111,9 @@ foreach ($cat in $categories) {
             $dir = Join-Path $productDir.FullName $folderName
             if (Test-Path $dir) {
                 $filesHere = Get-ChildItem -Path $dir -File |
-                    Where-Object { $wrapExtensions -contains $_.Extension.ToLower() } |
-                    Sort-Object Name |
+                    Where-Object { ($wrapExtensions + $videoExtensions) -contains $_.Extension.ToLower() } |
+                    # Un wrap.* mis dans photos/ passe quand meme en premier.
+                    Sort-Object @{ Expression = { $_.BaseName -ne "wrap" } }, $naturalSort |
                     ForEach-Object { [PSCustomObject]@{ Name = $_.Name; Folder = $folderName } }
                 $photoFiles += $filesHere
             }
@@ -69,14 +125,15 @@ foreach ($cat in $categories) {
             if (Test-Path $candidate) { $wrapFile = Get-Item $candidate; break }
         }
 
-        if ($photoFiles.Count -eq 0 -and -not $wrapFile) {
-            Write-Host "[$cat/$($productDir.Name)] pas encore de photos/ ni de wrap, ignore."
-            continue
+        $meta = Get-ProductInfo $productDir.FullName
+        $isPlaceholder = ($photoFiles.Count -eq 0 -and -not $wrapFile)
+        if ($isPlaceholder) {
+            Write-Host "[$cat/$($productDir.Name)] pas encore de photos : image 'Photos a venir' utilisee."
         }
 
         $i++
         $info = Get-NameAndPrice $productDir.Name
-        $id = "$cat-$i-$(($info.name -replace '[^a-zA-Z0-9]+','-').ToLower().Trim('-'))"
+        $id = "$catId-$i-$(($info.name -replace '[^a-zA-Z0-9]+','-').ToLower().Trim('-'))"
         $priceJs = if ($null -ne $info.price) { $info.price.ToString([System.Globalization.CultureInfo]::InvariantCulture) } else { "null" }
 
         $imagePaths = @()
@@ -89,15 +146,20 @@ foreach ($cat in $categories) {
         foreach ($f in $photoFiles) {
             $imagePaths += "templates/$cat/$($productDir.Name)/$($f.Folder)/$($f.Name)" -replace " ", "%20"
         }
+        if ($isPlaceholder) { $imagePaths += "assets/placeholder.svg" }
+        $placeholderJs = if ($isPlaceholder) { "true" } else { "false" }
         $photosJs = [string]::Join(",`r`n", ($imagePaths | ForEach-Object { "      `"$_`"" }))
 
         $entries.Add(@"
   {
     id: "$id",
-    category: "$cat",
+    category: "$catId",
     name: "$(Js-String $info.name)",
     price: $priceJs,
     wrap: $wrapJsPath,
+    placeholder: $placeholderJs,
+    creator: "$(Js-String $meta.creator)",
+    description: "$(Js-String $meta.description)",
     photos: [
 $photosJs
     ]
@@ -121,7 +183,8 @@ $header = @"
   au prochain lancement du script.
 
   Pour ajouter un produit :
-    1. Cree templates/<categorie>/<NomDuModele_Prix>/photos/ et mets tes photos.
+    1. Cree templates/<categorie>/<NomDuModele_Prix>/photos/ et mets tes photos
+       (une nouvelle <categorie> cree automatiquement un nouvel onglet).
     2. (optionnel) Ajoute templates/<categorie>/<NomDuModele_Prix>/wrap.png
        pour montrer aussi le design plat seul.
     3. Lance scripts/build.bat (il regenere ce fichier).
@@ -142,7 +205,8 @@ if ($entries.Count -eq 0) {
     $body = [string]::Join(",`r`n", $entries)
 }
 
-$content = $header + $body + $footer
+$categoriesJs = "const CATEGORIES = [`r`n" + [string]::Join(",`r`n", $categoryEntries) + "`r`n];`r`n`r`n"
+$content = $header.Replace("const PRODUCTS = [", $categoriesJs + "const PRODUCTS = [") + $body + $footer
 Set-Content -Path $outFile -Value $content -Encoding UTF8
 
 Write-Host ""

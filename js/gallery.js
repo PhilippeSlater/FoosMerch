@@ -2,24 +2,28 @@
   Galerie de photos fixes (pas de rotation) : affiche product.photos une par
   une, avec des flèches précédent/suivant. Le premier élément peut être le
   design plat seul (wrap.*), ajouté tel quel par generate-catalog.ps1.
+  Une vidéo (.mp4/.webm/.mov) dans photos/ s'affiche avec un lecteur.
 */
 
+function isVideo(src) {
+  return /\.(mp4|webm|mov)$/i.test(src);
+}
+
 const Gallery = (function () {
-  let stageEl, imgEl, prevBtn, nextBtn, dotsEl, downloadLink;
+  let stageEl, imgEl, videoEl, prevBtn, nextBtn, dotsEl;
   let photos = [];
   let currentIndex = 0;
   let zoomed = false;
-  let productSlug = "produit";
 
   const ZOOM_SCALE = 2.4;
 
-  function init(stage, img, prev, next, dots, download) {
+  function init(stage, img, video, prev, next, dots) {
     stageEl = stage;
     imgEl = img;
+    videoEl = video;
     prevBtn = prev;
     nextBtn = next;
     dotsEl = dots;
-    downloadLink = download;
 
     prevBtn.addEventListener("click", () => step(-1));
     nextBtn.addEventListener("click", () => step(1));
@@ -40,10 +44,6 @@ const Gallery = (function () {
     });
     imgEl.addEventListener("pointermove", (e) => {
       if (zoomed) setZoomOrigin(e);
-    });
-
-    downloadLink.addEventListener("click", () => {
-      Toast.show("Photo enregistrée ! N'oublie pas de la joindre à ton courriel de commande.");
     });
   }
 
@@ -68,7 +68,17 @@ const Gallery = (function () {
 
   function render() {
     setZoom(false);
-    imgEl.src = photos[currentIndex];
+    const src = photos[currentIndex];
+    const video = isVideo(src);
+    videoEl.pause();
+    imgEl.hidden = video;
+    videoEl.hidden = !video;
+    if (video) {
+      if (videoEl.getAttribute("src") !== src) videoEl.src = src;
+      videoEl.play().catch(() => {});
+    } else {
+      imgEl.src = src;
+    }
 
     const multi = photos.length > 1;
     prevBtn.hidden = !multi;
@@ -77,21 +87,19 @@ const Gallery = (function () {
     dotsEl.innerHTML = multi
       ? photos.map((_, i) => `<span class="dot${i === currentIndex ? " active" : ""}"></span>`).join("")
       : "";
-
-    downloadLink.href = photos[currentIndex];
-    const suffix = photos.length > 1 ? `-${currentIndex + 1}` : "";
-    downloadLink.download = `${productSlug}${suffix}.png`;
   }
 
   function show(product) {
     photos = product.photos && product.photos.length ? product.photos : [];
     currentIndex = 0;
-    productSlug = (product.name || "produit")
-      .toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "produit";
     if (photos.length) render();
     else imgEl.removeAttribute("src");
   }
 
-  return { init, show };
+  // Arrête la vidéo quand on ferme la fenêtre.
+  function stop() {
+    videoEl.pause();
+  }
+
+  return { init, show, stop };
 })();

@@ -6,292 +6,272 @@
   au prochain lancement du script.
 
   Pour ajouter un produit :
-    1. Cree templates/<categorie>/<NomDuModele_Prix>/photos/ et mets tes photos.
+    1. Cree templates/<categorie>/<NomDuModele_Prix>/photos/ et mets tes photos
+       (une nouvelle <categorie> cree automatiquement un nouvel onglet).
     2. (optionnel) Ajoute templates/<categorie>/<NomDuModele_Prix>/wrap.png
        pour montrer aussi le design plat seul.
     3. Lance scripts/build.bat (il regenere ce fichier).
   Voir README.md.
 */
 
+const CATEGORIES = [
+  { id: "accessoire", label: "Accessoires / Accessories" },
+  { id: "medaille", label: "Médailles / Medals" },
+  { id: "poignee", label: "Poignées / Handles" },
+  { id: "porte-cle", label: "Porte-clés / Keychain" },
+  { id: "tumbler", label: "Tumbler" }
+];
+
 const PRODUCTS = [  {
+    id: "accessoire-1-lastiques-paquet-de-20",
+    category: "accessoire",
+    name: "Élastiques (paquet de 20)",
+    price: 3,
+    wrap: null,
+    placeholder: true,
+    creator: "",
+    description: "",
+    photos: [
+      "assets/placeholder.svg"
+    ]
+  },
+  {
+    id: "medaille-1-plaque-25-x-20-cm",
+    category: "medaille",
+    name: "Plaque 25 x 20 cm",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "Philippe Slater",
+    description: "Plaque à sublimer pour afficher tes médailles.\nFormat 25 cm de large x 20 cm de haut.",
+    photos: [
+      "templates/medaille/Plaque%2025%20x%2020%20cm_25/photos/PXL_20261130_172324312.jpg",
+      "templates/medaille/Plaque%2025%20x%2020%20cm_25/photos/PXL_20261130_172355012.jpg"
+    ]
+  },
+  {
+    id: "medaille-2-support-m-daille-modulaire",
+    category: "medaille",
+    name: "Support à médaille modulaire",
+    price: 4,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
+    photos: [
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261117_001654092.mp4",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172406876.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172413101.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172427059.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172446272.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172449890.jpg"
+    ]
+  },
+  {
+    id: "poignee-1-poign-e-mod-le-1",
+    category: "poignee",
+    name: "Poignée modèle 1",
+    price: 15,
+    wrap: null,
+    placeholder: true,
+    creator: "",
+    description: "",
+    photos: [
+      "assets/placeholder.svg"
+    ]
+  },
+  {
+    id: "poignee-2-poign-e-mod-le-2",
+    category: "poignee",
+    name: "Poignée modèle 2",
+    price: 15,
+    wrap: null,
+    placeholder: true,
+    creator: "",
+    description: "",
+    photos: [
+      "assets/placeholder.svg"
+    ]
+  },
+  {
+    id: "poignee-3-poign-e-mod-le-3",
+    category: "poignee",
+    name: "Poignée modèle 3",
+    price: 15,
+    wrap: null,
+    placeholder: true,
+    creator: "",
+    description: "",
+    photos: [
+      "assets/placeholder.svg"
+    ]
+  },
+  {
+    id: "porte-cle-1-porte-cl",
+    category: "porte-cle",
+    name: "Porte clé",
+    price: 3,
+    wrap: null,
+    placeholder: true,
+    creator: "",
+    description: "",
+    photos: [
+      "assets/placeholder.svg"
+    ]
+  },
+  {
     id: "tumbler-1-aqbm-v1",
     category: "tumbler",
     name: "AQBM V1",
-    price: 30,
-    wrap: "templates/tumbler/AQBM%20V1_30/wrap.png",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/AQBM%20V1_30/wrap.png",
-      "templates/tumbler/AQBM%20V1_30/photos/Back.jpg",
-      "templates/tumbler/AQBM%20V1_30/photos/Front.jpg",
-      "templates/tumbler/AQBM%20V1_30/photos/Side1.jpg",
-      "templates/tumbler/AQBM%20V1_30/photos/Side2.jpg",
-      "templates/tumbler/AQBM%20V1_30/photos/Top1.jpg",
-      "templates/tumbler/AQBM%20V1_30/photos/Top2.jpg"
+      "templates/tumbler/AQBM_V1_25/photos/1.jpg",
+      "templates/tumbler/AQBM_V1_25/photos/2.jpg",
+      "templates/tumbler/AQBM_V1_25/photos/3.jpg",
+      "templates/tumbler/AQBM_V1_25/photos/4.jpg",
+      "templates/tumbler/AQBM_V1_25/photos/5.png",
+      "templates/tumbler/AQBM_V1_25/photos/7.jpg",
+      "templates/tumbler/AQBM_V1_25/photos/8.jpg"
     ]
   },
   {
     id: "tumbler-2-aqbm-v2",
     category: "tumbler",
     name: "AQBM V2",
-    price: 30,
-    wrap: "templates/tumbler/AQBM%20V2_30/wrap.png",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/AQBM%20V2_30/wrap.png",
-      "templates/tumbler/AQBM%20V2_30/photos/Back.jpg",
-      "templates/tumbler/AQBM%20V2_30/photos/Front.jpg",
-      "templates/tumbler/AQBM%20V2_30/photos/Side1.jpg",
-      "templates/tumbler/AQBM%20V2_30/photos/Side2.jpg",
-      "templates/tumbler/AQBM%20V2_30/photos/Top1.jpg",
-      "templates/tumbler/AQBM%20V2_30/photos/Top2.jpg"
+      "templates/tumbler/AQBM_V2_25/photos/1.jpg",
+      "templates/tumbler/AQBM_V2_25/photos/2.jpg",
+      "templates/tumbler/AQBM_V2_25/photos/3.jpg",
+      "templates/tumbler/AQBM_V2_25/photos/4.jpg",
+      "templates/tumbler/AQBM_V2_25/photos/5.png",
+      "templates/tumbler/AQBM_V2_25/photos/7.jpg",
+      "templates/tumbler/AQBM_V2_25/photos/8.jpg"
     ]
   },
   {
     id: "tumbler-3-aqbm-v3",
     category: "tumbler",
     name: "AQBM V3",
-    price: 30,
-    wrap: "templates/tumbler/AQBM%20V3_30/wrap.png",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/AQBM%20V3_30/wrap.png",
-      "templates/tumbler/AQBM%20V3_30/photo/Top1.jpg",
-      "templates/tumbler/AQBM%20V3_30/photo/Top2.jpg"
+      "templates/tumbler/AQBM_V3_25/photos/1.jpg",
+      "templates/tumbler/AQBM_V3_25/photos/2.jpg",
+      "templates/tumbler/AQBM_V3_25/photos/3.jpg",
+      "templates/tumbler/AQBM_V3_25/photos/4.jpg",
+      "templates/tumbler/AQBM_V3_25/photos/5.png",
+      "templates/tumbler/AQBM_V3_25/photos/7.jpg",
+      "templates/tumbler/AQBM_V3_25/photos/8.jpg"
     ]
   },
   {
     id: "tumbler-4-aqbm-v4",
     category: "tumbler",
     name: "AQBM V4",
-    price: 30,
-    wrap: "templates/tumbler/AQBM%20V4_30/wrap.png",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/AQBM%20V4_30/wrap.png",
-      "templates/tumbler/AQBM%20V4_30/photo/Back.jpg",
-      "templates/tumbler/AQBM%20V4_30/photo/Front.jpg",
-      "templates/tumbler/AQBM%20V4_30/photo/Side1.jpg",
-      "templates/tumbler/AQBM%20V4_30/photo/Side2.jpg",
-      "templates/tumbler/AQBM%20V4_30/photo/Top1.jpg",
-      "templates/tumbler/AQBM%20V4_30/photo/Top2.jpg"
+      "templates/tumbler/AQBM_V4_25/photos/1.png",
+      "templates/tumbler/AQBM_V4_25/photos/2.jpg",
+      "templates/tumbler/AQBM_V4_25/photos/3.jpg"
     ]
   },
   {
-    id: "tumbler-5-club-quebec-v1",
+    id: "tumbler-5-club-v1",
     category: "tumbler",
-    name: "Club Quebec V1",
-    price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V1_30/wrap.png",
+    name: "Club V1",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/Club%20Quebec%20V1_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Back.jpg",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Front.jpg",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Side1.jpg",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Side2.jpg",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V1_30/photo/Top2.jpg"
+      "templates/tumbler/Club_V1_25/photos/1.jpg",
+      "templates/tumbler/Club_V1_25/photos/2.jpg",
+      "templates/tumbler/Club_V1_25/photos/3.jpg",
+      "templates/tumbler/Club_V1_25/photos/4.jpg",
+      "templates/tumbler/Club_V1_25/photos/5.png",
+      "templates/tumbler/Club_V1_25/photos/7.jpg",
+      "templates/tumbler/Club_V1_25/photos/8.jpg"
     ]
   },
   {
-    id: "tumbler-6-club-quebec-v2",
+    id: "tumbler-6-club-v2",
     category: "tumbler",
-    name: "Club Quebec V2",
-    price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V2_30/wrap.png",
+    name: "Club V2",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/Club%20Quebec%20V2_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V2_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V2_30/photo/Top2.jpg"
+      "templates/tumbler/Club_V2_25/photos/1.png",
+      "templates/tumbler/Club_V2_25/photos/2.jpg",
+      "templates/tumbler/Club_V2_25/photos/3.jpg"
     ]
   },
   {
-    id: "tumbler-7-club-quebec-v3",
+    id: "tumbler-7-club-v3",
     category: "tumbler",
-    name: "Club Quebec V3",
+    name: "Club V3",
     price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V3_30/wrap.png",
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/Club%20Quebec%20V3_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V3_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V3_30/photo/Top2.jpg"
+      "templates/tumbler/Club_V3_30/photos/1.png",
+      "templates/tumbler/Club_V3_30/photos/2.jpg",
+      "templates/tumbler/Club_V3_30/photos/3.jpg"
     ]
   },
   {
-    id: "tumbler-8-club-quebec-v4",
+    id: "tumbler-8-fqst-v1",
     category: "tumbler",
-    name: "Club Quebec V4",
-    price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V4_30/wrap.png",
+    name: "FQST V1",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/Club%20Quebec%20V4_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V4_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V4_30/photo/Top2.jpg"
+      "templates/tumbler/FQST_V1_25/photos/1.png",
+      "templates/tumbler/FQST_V1_25/photos/2.jpg",
+      "templates/tumbler/FQST_V1_25/photos/3.jpg"
     ]
   },
   {
-    id: "tumbler-9-club-quebec-v5",
+    id: "tumbler-9-fqst-v2",
     category: "tumbler",
-    name: "Club Quebec V5",
-    price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V5_30/wrap.png",
+    name: "FQST V2",
+    price: 25,
+    wrap: null,
+    placeholder: false,
+    creator: "",
+    description: "",
     photos: [
-      "templates/tumbler/Club%20Quebec%20V5_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Back.jpg",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Front.jpg",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Side1.jpg",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Side2.jpg",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V5_30/photo/Top2.jpg"
-    ]
-  },
-  {
-    id: "tumbler-10-club-quebec-v6",
-    category: "tumbler",
-    name: "Club Quebec V6",
-    price: 30,
-    wrap: "templates/tumbler/Club%20Quebec%20V6_30/wrap.png",
-    photos: [
-      "templates/tumbler/Club%20Quebec%20V6_30/wrap.png",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Back.jpg",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Front.jpg",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Side1.jpg",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Side2.jpg",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Top1.jpg",
-      "templates/tumbler/Club%20Quebec%20V6_30/photo/Top2.jpg"
-    ]
-  },
-  {
-    id: "tasse-1-aqbm-v1",
-    category: "tasse",
-    name: "AQBM V1",
-    price: 15,
-    wrap: "templates/tasse/AQBM%20V1_15/wrap.png",
-    photos: [
-      "templates/tasse/AQBM%20V1_15/wrap.png"
-    ]
-  },
-  {
-    id: "tasse-2-aqbm-v2",
-    category: "tasse",
-    name: "AQBM V2",
-    price: 15,
-    wrap: "templates/tasse/AQBM%20V2_15/wrap.png",
-    photos: [
-      "templates/tasse/AQBM%20V2_15/wrap.png"
-    ]
-  },
-  {
-    id: "tasse-3-club-quebec-v1",
-    category: "tasse",
-    name: "Club Quebec V1",
-    price: 15,
-    wrap: "templates/tasse/Club%20Quebec%20V1_15/wrap.png",
-    photos: [
-      "templates/tasse/Club%20Quebec%20V1_15/wrap.png"
-    ]
-  },
-  {
-    id: "tasse-4-club-quebec-v2",
-    category: "tasse",
-    name: "Club Quebec V2",
-    price: 15,
-    wrap: "templates/tasse/Club%20Quebec%20V2_15/wrap.png",
-    photos: [
-      "templates/tasse/Club%20Quebec%20V2_15/wrap.png"
-    ]
-  },
-  {
-    id: "tasse-5-club-quebec-v3",
-    category: "tasse",
-    name: "Club Quebec V3",
-    price: 15,
-    wrap: "templates/tasse/Club%20Quebec%20V3_15/wrap.png",
-    photos: [
-      "templates/tasse/Club%20Quebec%20V3_15/wrap.png"
-    ]
-  },
-  {
-    id: "etui-1-aqbm-v1",
-    category: "etui",
-    name: "AQBM V1",
-    price: 20,
-    wrap: "templates/etui/AQBM%20V1_20/wrap.png",
-    photos: [
-      "templates/etui/AQBM%20V1_20/wrap.png",
-      "templates/etui/AQBM%20V1_20/photos/PXL_20260908_232432286.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-2-aqbm-v2",
-    category: "etui",
-    name: "AQBM V2",
-    price: 20,
-    wrap: "templates/etui/AQBM%20V2_20/wrap.png",
-    photos: [
-      "templates/etui/AQBM%20V2_20/wrap.png",
-      "templates/etui/AQBM%20V2_20/photos/PXL_20260908_232422244.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-3-aqbm-v3",
-    category: "etui",
-    name: "AQBM V3",
-    price: 20,
-    wrap: "templates/etui/AQBM%20V3_20/wrap.png",
-    photos: [
-      "templates/etui/AQBM%20V3_20/wrap.png",
-      "templates/etui/AQBM%20V3_20/photo/PXL_20260908_232518855.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-4-club-de-babyfoot-quebec-v1",
-    category: "etui",
-    name: "Club de babyfoot quebec V1",
-    price: 20,
-    wrap: "templates/etui/Club%20de%20babyfoot%20quebec%20V1_20/wrap.png",
-    photos: [
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V1_20/wrap.png",
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V1_20/photos/PXL_20260908_232500913.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-5-club-de-babyfoot-quebec-v2",
-    category: "etui",
-    name: "Club de babyfoot quebec V2",
-    price: 20,
-    wrap: "templates/etui/Club%20de%20babyfoot%20quebec%20V2_20/wrap.png",
-    photos: [
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V2_20/wrap.png",
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V2_20/photos/PXL_20260908_232451818.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-6-club-de-babyfoot-quebec-v3",
-    category: "etui",
-    name: "Club de babyfoot quebec V3",
-    price: 20,
-    wrap: "templates/etui/Club%20de%20babyfoot%20quebec%20V3_20/wrap.png",
-    photos: [
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V3_20/wrap.png",
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V3_20/photos/PXL_20260908_232442711.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-7-club-de-babyfoot-quebec-v4",
-    category: "etui",
-    name: "Club de babyfoot quebec V4",
-    price: 20,
-    wrap: "templates/etui/Club%20de%20babyfoot%20quebec%20V4_20/wrap.png",
-    photos: [
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V4_20/wrap.png",
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V4_20/photos/PXL_20260908_232509959.NIGHT.jpg"
-    ]
-  },
-  {
-    id: "etui-8-club-de-babyfoot-quebec-v5",
-    category: "etui",
-    name: "Club de babyfoot quebec V5",
-    price: 20,
-    wrap: "templates/etui/Club%20de%20babyfoot%20quebec%20V5_20/wrap.png",
-    photos: [
-      "templates/etui/Club%20de%20babyfoot%20quebec%20V5_20/wrap.png"
+      "templates/tumbler/FQST_V2_25/photos/1.jpg",
+      "templates/tumbler/FQST_V2_25/photos/2.jpg",
+      "templates/tumbler/FQST_V2_25/photos/3.jpg",
+      "templates/tumbler/FQST_V2_25/photos/4.jpg",
+      "templates/tumbler/FQST_V2_25/photos/5.png",
+      "templates/tumbler/FQST_V2_25/photos/7.jpg",
+      "templates/tumbler/FQST_V2_25/photos/8.jpg"
     ]
   }
 ];
