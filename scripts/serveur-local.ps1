@@ -17,7 +17,8 @@ $mimeTypes = @{
   ".html" = "text/html"; ".js" = "application/javascript"; ".css" = "text/css";
   ".png"  = "image/png"; ".jpg" = "image/jpeg"; ".jpeg" = "image/jpeg";
   ".webp" = "image/webp"; ".svg" = "image/svg+xml"; ".txt" = "text/plain";
-  ".json" = "application/json"
+  ".json" = "application/json";
+  ".mp4"  = "video/mp4"; ".webm" = "video/webm"; ".mov" = "video/quicktime"
 }
 
 $listener = New-Object System.Net.HttpListener

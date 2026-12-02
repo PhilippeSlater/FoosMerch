@@ -1,4 +1,4 @@
-# Babyfoot Merch
+# Foos Merch
 
 Site web statique (vitrine) pour présenter ton merch de babyfoot :
 tumblers, poignées, porte-clés… n'importe quelle catégorie. Chaque produit a un

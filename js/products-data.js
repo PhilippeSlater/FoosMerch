@@ -28,25 +28,34 @@ const PRODUCTS = [  {
     name: "Élastiques (paquet de 20)",
     price: 3,
     wrap: null,
-    placeholder: true,
+    placeholder: false,
     creator: "",
+    promo: "",
+    colors: "Vert, Jaune, Bleu, Rouge, Mixte",
     description: "",
     photos: [
-      "assets/placeholder.svg"
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/1.jpg",
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/2.jpg",
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/3.jpg",
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/4.jpg",
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/5.jpg",
+      "templates/accessoire/Élastiques%20(paquet%20de%2020)_3/photos/6.jpg"
     ]
   },
   {
     id: "medaille-1-plaque-25-x-20-cm",
     category: "medaille",
     name: "Plaque 25 x 20 cm",
-    price: 25,
+    price: 45,
     wrap: null,
     placeholder: false,
     creator: "Philippe Slater",
+    promo: "",
+    colors: "",
     description: "Plaque à sublimer pour afficher tes médailles.\nFormat 25 cm de large x 20 cm de haut.",
     photos: [
-      "templates/medaille/Plaque%2025%20x%2020%20cm_25/photos/PXL_20261130_172324312.jpg",
-      "templates/medaille/Plaque%2025%20x%2020%20cm_25/photos/PXL_20261130_172355012.jpg"
+      "templates/medaille/Plaque%2025%20x%2020%20cm_45/photos/1.jpg",
+      "templates/medaille/Plaque%2025%20x%2020%20cm_45/photos/2.jpg"
     ]
   },
   {
@@ -56,15 +65,17 @@ const PRODUCTS = [  {
     price: 4,
     wrap: null,
     placeholder: false,
-    creator: "",
+    creator: "Philippe Slater",
+    promo: "35 $ pour 10",
+    colors: "",
     description: "",
     photos: [
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261117_001654092.mp4",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172406876.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172413101.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172427059.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172446272.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/PXL_20261130_172449890.jpg"
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/1.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/2.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/3.mp4",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/4.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/5.jpg",
+      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/6.jpg"
     ]
   },
   {
@@ -75,6 +86,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: true,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "assets/placeholder.svg"
@@ -88,6 +101,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: true,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "assets/placeholder.svg"
@@ -101,6 +116,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: true,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "assets/placeholder.svg"
@@ -114,6 +131,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: true,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "assets/placeholder.svg"
@@ -127,6 +146,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/AQBM_V1_25/photos/1.jpg",
@@ -146,6 +167,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/AQBM_V2_25/photos/1.jpg",
@@ -165,6 +188,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/AQBM_V3_25/photos/1.jpg",
@@ -184,6 +209,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/AQBM_V4_25/photos/1.png",
@@ -199,6 +226,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/Club_V1_25/photos/1.jpg",
@@ -218,6 +247,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/Club_V2_25/photos/1.png",
@@ -233,6 +264,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/Club_V3_30/photos/1.png",
@@ -248,6 +281,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/FQST_V1_25/photos/1.png",
@@ -263,6 +298,8 @@ const PRODUCTS = [  {
     wrap: null,
     placeholder: false,
     creator: "",
+    promo: "",
+    colors: "",
     description: "",
     photos: [
       "templates/tumbler/FQST_V2_25/photos/1.jpg",
