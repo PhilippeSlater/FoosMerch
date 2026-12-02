@@ -1,5 +1,5 @@
 ﻿# Scanne chaque sous-dossier de templates/ (chaque dossier = une categorie,
-# ex: templates/tumbler, templates/poignee, templates/porte-cle) et regenere
+# ex: templates/tumbler, templates/medaille, templates/porte-cle) et regenere
 # js/products-data.js a partir des photos trouvees.
 #
 # Le nom de l'onglet affiche sur le site = le nom du dossier de categorie

@@ -17,7 +17,6 @@
 const CATEGORIES = [
   { id: "accessoire", label: "Accessoires / Accessories" },
   { id: "medaille", label: "Médailles / Medals" },
-  { id: "poignee", label: "Poignées / Handles" },
   { id: "porte-cle", label: "Porte-clés / Keychain" },
   { id: "tumbler", label: "Tumbler" }
 ];
@@ -79,51 +78,6 @@ const PRODUCTS = [  {
     ]
   },
   {
-    id: "poignee-1-poign-e-mod-le-1",
-    category: "poignee",
-    name: "Poignée modèle 1",
-    price: 15,
-    wrap: null,
-    placeholder: true,
-    creator: "",
-    promo: "",
-    colors: "",
-    description: "",
-    photos: [
-      "assets/placeholder.svg"
-    ]
-  },
-  {
-    id: "poignee-2-poign-e-mod-le-2",
-    category: "poignee",
-    name: "Poignée modèle 2",
-    price: 15,
-    wrap: null,
-    placeholder: true,
-    creator: "",
-    promo: "",
-    colors: "",
-    description: "",
-    photos: [
-      "assets/placeholder.svg"
-    ]
-  },
-  {
-    id: "poignee-3-poign-e-mod-le-3",
-    category: "poignee",
-    name: "Poignée modèle 3",
-    price: 15,
-    wrap: null,
-    placeholder: true,
-    creator: "",
-    promo: "",
-    colors: "",
-    description: "",
-    photos: [
-      "assets/placeholder.svg"
-    ]
-  },
-  {
     id: "porte-cle-1-porte-cl",
     category: "porte-cle",
     name: "Porte clé",
@@ -176,6 +130,7 @@ const PRODUCTS = [  {
       "templates/tumbler/AQBM_V2_25/photos/3.jpg",
       "templates/tumbler/AQBM_V2_25/photos/4.jpg",
       "templates/tumbler/AQBM_V2_25/photos/5.png",
+      "templates/tumbler/AQBM_V2_25/photos/6.png",
       "templates/tumbler/AQBM_V2_25/photos/7.jpg",
       "templates/tumbler/AQBM_V2_25/photos/8.jpg"
     ]
@@ -197,6 +152,7 @@ const PRODUCTS = [  {
       "templates/tumbler/AQBM_V3_25/photos/3.jpg",
       "templates/tumbler/AQBM_V3_25/photos/4.jpg",
       "templates/tumbler/AQBM_V3_25/photos/5.png",
+      "templates/tumbler/AQBM_V3_25/photos/6.png",
       "templates/tumbler/AQBM_V3_25/photos/7.jpg",
       "templates/tumbler/AQBM_V3_25/photos/8.jpg"
     ]
@@ -214,8 +170,9 @@ const PRODUCTS = [  {
     description: "",
     photos: [
       "templates/tumbler/AQBM_V4_25/photos/1.png",
-      "templates/tumbler/AQBM_V4_25/photos/2.jpg",
-      "templates/tumbler/AQBM_V4_25/photos/3.jpg"
+      "templates/tumbler/AQBM_V4_25/photos/2.png",
+      "templates/tumbler/AQBM_V4_25/photos/3.jpg",
+      "templates/tumbler/AQBM_V4_25/photos/4.jpg"
     ]
   },
   {
@@ -235,6 +192,7 @@ const PRODUCTS = [  {
       "templates/tumbler/Club_V1_25/photos/3.jpg",
       "templates/tumbler/Club_V1_25/photos/4.jpg",
       "templates/tumbler/Club_V1_25/photos/5.png",
+      "templates/tumbler/Club_V1_25/photos/6.png",
       "templates/tumbler/Club_V1_25/photos/7.jpg",
       "templates/tumbler/Club_V1_25/photos/8.jpg"
     ]
@@ -252,8 +210,9 @@ const PRODUCTS = [  {
     description: "",
     photos: [
       "templates/tumbler/Club_V2_25/photos/1.png",
-      "templates/tumbler/Club_V2_25/photos/2.jpg",
-      "templates/tumbler/Club_V2_25/photos/3.jpg"
+      "templates/tumbler/Club_V2_25/photos/2.png",
+      "templates/tumbler/Club_V2_25/photos/3.jpg",
+      "templates/tumbler/Club_V2_25/photos/4.jpg"
     ]
   },
   {
@@ -269,8 +228,9 @@ const PRODUCTS = [  {
     description: "",
     photos: [
       "templates/tumbler/Club_V3_30/photos/1.png",
-      "templates/tumbler/Club_V3_30/photos/2.jpg",
-      "templates/tumbler/Club_V3_30/photos/3.jpg"
+      "templates/tumbler/Club_V3_30/photos/2.png",
+      "templates/tumbler/Club_V3_30/photos/3.jpg",
+      "templates/tumbler/Club_V3_30/photos/4.jpg"
     ]
   },
   {
@@ -286,8 +246,9 @@ const PRODUCTS = [  {
     description: "",
     photos: [
       "templates/tumbler/FQST_V1_25/photos/1.png",
-      "templates/tumbler/FQST_V1_25/photos/2.jpg",
-      "templates/tumbler/FQST_V1_25/photos/3.jpg"
+      "templates/tumbler/FQST_V1_25/photos/2.png",
+      "templates/tumbler/FQST_V1_25/photos/3.jpg",
+      "templates/tumbler/FQST_V1_25/photos/4.jpg"
     ]
   },
   {
@@ -307,6 +268,7 @@ const PRODUCTS = [  {
       "templates/tumbler/FQST_V2_25/photos/3.jpg",
       "templates/tumbler/FQST_V2_25/photos/4.jpg",
       "templates/tumbler/FQST_V2_25/photos/5.png",
+      "templates/tumbler/FQST_V2_25/photos/6.png",
       "templates/tumbler/FQST_V2_25/photos/7.jpg",
       "templates/tumbler/FQST_V2_25/photos/8.jpg"
     ]

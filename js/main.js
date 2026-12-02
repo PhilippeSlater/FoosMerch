@@ -44,7 +44,7 @@ function productCardHtml(p) {
       ${cardThumbHtml(p)}
       <div class="info">
         <h3>${escapeHtml(p.name)}</h3>
-        ${p.creator ? `<div class="creator">Design : ${escapeHtml(p.creator)}</div>` : ""}
+        ${p.creator ? `<div class="creator">Par ${escapeHtml(p.creator)}</div>` : ""}
         <div class="price">${formatPrice(p.price)}</div>
         ${p.promo ? `<div class="promo">🔥 ${escapeHtml(p.promo)}</div>` : ""}
         ${colorsHtml(p)}
@@ -124,7 +124,7 @@ function setupModal() {
       ? colorsHtml(product) + `<p class="colors-hint">Précise ta couleur quand tu me contactes.</p>`
       : "";
     colors.hidden = !colorList(product).length;
-    creator.textContent = product.creator ? "Design : " + product.creator : "";
+    creator.textContent = product.creator ? "Par " + product.creator : "";
     creator.hidden = !product.creator;
     description.textContent = product.description || "";
     description.hidden = !product.description;

@@ -1,7 +1,7 @@
 # Foos Merch
 
 Site web statique (vitrine) pour présenter ton merch de babyfoot :
-tumblers, poignées, porte-clés… n'importe quelle catégorie. Chaque produit a un
+tumblers, médailles, porte-clés… n'importe quelle catégorie. Chaque produit a un
 bouton "Voir les photos" qui ouvre une galerie de tes photos.
 
 Il n'y a **pas de panier ni de commande en ligne** : le site invite les gens à
