@@ -19,6 +19,7 @@
 #
 # Fiche du produit (optionnelle) : templates/<categorie>/<NomDuModele_Prix>/info.txt
 #   Createur: Nom de la personne qui a fait le design
+#   Prix-note: chacun   (optionnel, s'ecrit apres le prix : "4,00 $ chacun")
 #   Promo: 35 $ pour 10   (optionnel, affiche sous le prix)
 #   Couleurs: Vert, Jaune, Bleu, Rouge, Mixte   (optionnel, separees par des virgules)
 #   Description: Texte libre, peut continuer
@@ -60,7 +61,7 @@ function Js-String($s) {
 # Lit info.txt : "Createur:" (ou Créateur / Creator) sur une ligne, puis
 # "Description:" dont le texte continue jusqu'a la fin du fichier.
 function Get-ProductInfo($productDir) {
-    $result = @{ creator = ""; promo = ""; colors = ""; description = "" }
+    $result = @{ creator = ""; promo = ""; priceNote = ""; colors = ""; description = "" }
     $file = Join-Path $productDir "info.txt"
     if (-not (Test-Path $file)) { return $result }
     $inDescription = $false
@@ -69,6 +70,8 @@ function Get-ProductInfo($productDir) {
         if ($inDescription) { $descLines.Add($line); continue }
         if ($line -match '^\s*(Cr.ateur|Creator)\s*:\s*(.*)$') {
             $result.creator = $Matches[2].Trim()
+        } elseif ($line -match '^\s*Prix[- ]?note\s*:\s*(.*)$') {
+            $result.priceNote = $Matches[1].Trim()
         } elseif ($line -match '^\s*Promo\s*:\s*(.*)$') {
             $result.promo = $Matches[1].Trim()
         } elseif ($line -match '^\s*(Couleurs?|Colou?rs?)\s*:\s*(.*)$') {
@@ -166,6 +169,7 @@ foreach ($catDirItem in $categoryDirs) {
     placeholder: $placeholderJs,
     creator: "$(Js-String $meta.creator)",
     promo: "$(Js-String $meta.promo)",
+    priceNote: "$(Js-String $meta.priceNote)",
     colors: "$(Js-String $meta.colors)",
     description: "$(Js-String $meta.description)",
     photos: [

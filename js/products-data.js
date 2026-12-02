@@ -30,6 +30,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "",
     promo: "",
+    priceNote: "",
     colors: "Vert, Jaune, Bleu, Rouge, Mixte",
     description: "",
     photos: [
@@ -42,19 +43,20 @@ const PRODUCTS = [  {
     ]
   },
   {
-    id: "medaille-1-plaque-25-x-20-cm",
+    id: "medaille-1-centre-du-mur-m-dailles",
     category: "medaille",
-    name: "Plaque 25 x 20 cm",
+    name: "Centre du mur à médailles",
     price: 45,
     wrap: null,
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "le centre complet",
     colors: "",
-    description: "Plaque à sublimer pour afficher tes médailles.\nFormat 25 cm de large x 20 cm de haut.",
+    description: "Le centre du mur à médailles : 6 hexagones de couleur autour d'une plaque à sublimer de 25 cm de large x 20 cm de haut.\nLes supports à médaille (hexagones noirs) se placent tout autour. Ils sont vendus séparément.",
     photos: [
-      "templates/medaille/Plaque%2025%20x%2020%20cm_45/photos/1.jpg",
-      "templates/medaille/Plaque%2025%20x%2020%20cm_45/photos/2.jpg"
+      "templates/medaille/Centre%20du%20mur%20à%20médailles_45/photos/1.jpg",
+      "templates/medaille/Centre%20du%20mur%20à%20médailles_45/photos/2.jpg"
     ]
   },
   {
@@ -66,8 +68,9 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "35 $ pour 10",
+    priceNote: "chacun",
     colors: "",
-    description: "",
+    description: "Support hexagonal pour accrocher une médaille. Ajoutes-en autant que tu veux autour du centre pour monter ton mur à médailles.\n4 $ chacun, ou 35 $ pour 10.\nLe centre (6 hexagones de couleur + plaque 25 x 20 cm, 45 $) n'est pas compris : il est vendu séparément.",
     photos: [
       "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/1.jpg",
       "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/2.jpg",
@@ -86,6 +89,7 @@ const PRODUCTS = [  {
     placeholder: true,
     creator: "",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "",
     photos: [
@@ -101,6 +105,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de l'AQBM, des joueurs de foosball, une balle et une fleur de lys.",
     photos: [
@@ -123,6 +128,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de l'AQBM.",
     photos: [
@@ -145,6 +151,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de l'AQBM, des joueurs de babyfoot et des tiges bleues, sur fond blanc.",
     photos: [
@@ -167,6 +174,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de l'AQBM, une fleur de lys et un motif de points bleus.",
     photos: [
@@ -185,6 +193,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo du Club de babyfoot Québec et des fleurs de lys, sur fond blanc.",
     photos: [
@@ -207,6 +216,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo du Club de babyfoot Québec, des joueurs de babyfoot bleu marine, des fleurs de lys et des touches d'or.",
     photos: [
@@ -225,6 +235,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo du Club de babyfoot Québec, la silhouette de la ville de Québec (Château Frontenac, pont) et des joueurs de babyfoot, en bleu marine, blanc et or.",
     photos: [
@@ -243,6 +254,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de la FQST (Fédération québécoise de soccer sur table), des joueurs de babyfoot et des fleurs de lys, en noir et jaune.",
     photos: [
@@ -261,6 +273,7 @@ const PRODUCTS = [  {
     placeholder: false,
     creator: "Philippe Slater",
     promo: "",
+    priceNote: "",
     colors: "",
     description: "Tumbler 20 oz avec logo de la FQST (Fédération québécoise de soccer sur table), des joueurs de babyfoot, des fleurs de lys et des traits jaunes.",
     photos: [

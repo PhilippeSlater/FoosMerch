@@ -1,5 +1,6 @@
-function formatPrice(price) {
-  return price != null ? price.toFixed(2) + " $" : "Prix sur demande / Price on request";
+function formatPrice(price, note) {
+  if (price == null) return "Prix sur demande / Price on request";
+  return price.toFixed(2) + " $" + (note ? " " + note : "");
 }
 
 function escapeHtml(s) {
@@ -45,7 +46,7 @@ function productCardHtml(p) {
       <div class="info">
         <h3>${escapeHtml(p.name)}</h3>
         ${p.creator ? `<div class="creator">Par ${escapeHtml(p.creator)}</div>` : ""}
-        <div class="price">${formatPrice(p.price)}</div>
+        <div class="price">${formatPrice(p.price, p.priceNote)}</div>
         ${p.promo ? `<div class="promo">🔥 ${escapeHtml(p.promo)}</div>` : ""}
         ${colorsHtml(p)}
         ${p.placeholder
@@ -117,7 +118,7 @@ function setupModal() {
     if (!product) return;
 
     title.textContent = product.name;
-    price.textContent = formatPrice(product.price);
+    price.textContent = formatPrice(product.price, product.priceNote);
     promo.textContent = product.promo ? "🔥 " + product.promo : "";
     promo.hidden = !product.promo;
     colors.innerHTML = colorList(product).length
