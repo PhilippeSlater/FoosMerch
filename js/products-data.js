@@ -109,6 +109,7 @@ const PRODUCTS = [  {
       "templates/tumbler/AQBM_V1_25/photos/3.jpg",
       "templates/tumbler/AQBM_V1_25/photos/4.jpg",
       "templates/tumbler/AQBM_V1_25/photos/5.png",
+      "templates/tumbler/AQBM_V1_25/photos/6.png",
       "templates/tumbler/AQBM_V1_25/photos/7.jpg",
       "templates/tumbler/AQBM_V1_25/photos/8.jpg"
     ]
