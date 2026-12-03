@@ -17,7 +17,6 @@
 const CATEGORIES = [
   { id: "accessoire", label: "Accessoires / Accessories" },
   { id: "medaille", label: "Médailles / Medals" },
-  { id: "porte-cle", label: "Porte-clés / Keychain" },
   { id: "tumbler", label: "Tumbler" }
 ];
 
@@ -78,22 +77,6 @@ const PRODUCTS = [  {
       "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/4.jpg",
       "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/5.jpg",
       "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/6.jpg"
-    ]
-  },
-  {
-    id: "porte-cle-1-porte-cl",
-    category: "porte-cle",
-    name: "Porte clé",
-    price: 3,
-    wrap: null,
-    placeholder: true,
-    creator: "",
-    promo: "",
-    priceNote: "",
-    colors: "",
-    description: "",
-    photos: [
-      "assets/placeholder.svg"
     ]
   },
   {
