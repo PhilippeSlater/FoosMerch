@@ -16,7 +16,7 @@
 
 const CATEGORIES = [
   { id: "accessoire", label: "Accessoires / Accessories" },
-  { id: "medaille", label: "Médailles / Medals" },
+  { id: "presentoir-medaille", label: "Présentoirs à médailles / Medal Displays" },
   { id: "tumbler", label: "Tumbler" }
 ];
 
@@ -42,8 +42,8 @@ const PRODUCTS = [  {
     ]
   },
   {
-    id: "medaille-1-centre-du-mur-m-dailles",
-    category: "medaille",
+    id: "presentoir-medaille-1-centre-du-mur-m-dailles",
+    category: "presentoir-medaille",
     name: "Centre du mur à médailles",
     price: 45,
     wrap: null,
@@ -54,13 +54,13 @@ const PRODUCTS = [  {
     colors: "",
     description: "Le centre du mur à médailles : 6 hexagones de couleur autour d'une plaque à sublimer de 25 cm de large x 20 cm de haut.\nLes supports à médaille (hexagones noirs) se placent tout autour. Ils sont vendus séparément.",
     photos: [
-      "templates/medaille/Centre%20du%20mur%20à%20médailles_45/photos/1.jpg",
-      "templates/medaille/Centre%20du%20mur%20à%20médailles_45/photos/2.jpg"
+      "templates/presentoir-medaille/Centre%20du%20mur%20à%20médailles_45/photos/1.jpg",
+      "templates/presentoir-medaille/Centre%20du%20mur%20à%20médailles_45/photos/2.jpg"
     ]
   },
   {
-    id: "medaille-2-support-m-daille-modulaire",
-    category: "medaille",
+    id: "presentoir-medaille-2-support-m-daille-modulaire",
+    category: "presentoir-medaille",
     name: "Support à médaille modulaire",
     price: 4,
     wrap: null,
@@ -71,12 +71,12 @@ const PRODUCTS = [  {
     colors: "",
     description: "Support hexagonal pour accrocher une médaille. Ajoutes-en autant que tu veux autour du centre pour monter ton mur à médailles.\n4 $ chacun, ou 35 $ pour 10.\nLe centre (6 hexagones de couleur + plaque 25 x 20 cm, 45 $) n'est pas compris : il est vendu séparément.",
     photos: [
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/1.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/2.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/3.mp4",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/4.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/5.jpg",
-      "templates/medaille/Support%20à%20médaille%20modulaire_4/photos/6.jpg"
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/1.jpg",
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/2.jpg",
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/3.mp4",
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/4.jpg",
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/5.jpg",
+      "templates/presentoir-medaille/Support%20à%20médaille%20modulaire_4/photos/6.jpg"
     ]
   },
   {
